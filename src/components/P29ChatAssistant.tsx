@@ -36,6 +36,16 @@ export const P29ChatAssistant = () => {
     scrollToBottom();
   }, [messages]);
 
+  // Clear chat history when opening
+  useEffect(() => {
+    if (isOpen) {
+      setMessages([{
+        role: 'assistant',
+        content: "Hello! I'm your P29 Implementation Assistant. I can help you with questions about UK Corporate Governance Code Provision 29, implementation timelines, GRC platform selection, and best practices. How can I assist you today?"
+      }]);
+    }
+  }, [isOpen]);
+
   const sendMessage = async (messageText?: string) => {
     const textToSend = messageText || input;
     if (!textToSend.trim() || isLoading) return;
