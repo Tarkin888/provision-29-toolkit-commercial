@@ -19,6 +19,14 @@ export interface CommonPitfall {
   solution: string;
 }
 
+export interface DecisionGateCriteria {
+  name: string;
+  criteria: {
+    proceed: string[];
+    doNotProceed: string[];
+  };
+}
+
 export interface Phase {
   id: number;
   name: string;
@@ -31,6 +39,14 @@ export interface Phase {
   objective: string;
   keyActivities: KeyActivity[];
   deliverables?: Deliverable[];
+  milestones?: { week: number; name: string; critical: boolean; decisionGate?: boolean }[];
+  successMetrics?: string[];
+  decisionGate?: DecisionGateCriteria;
+  resourceRequirements?: {
+    fte: string;
+    budget: string;
+    externalSupport: string;
+  };
   criticalSuccessFactors?: string[];
   commonPitfalls?: CommonPitfall[];
 }
